@@ -9,9 +9,15 @@ async function request(path, options = {}) {
     throw new Error('Could not reach the API. Is the server running?')
   }
   if (res.status === 204) return null
-  const body = await res.json().catch(() => ({}))
-  if (!res.ok) throw new Error(body.error || `Request failed (${res.status})`)
-  return body
+  if (!res.ok) {
+    const body = await res.json().catch(() => null)
+    throw new Error(body?.error || `Request failed (${res.status})`)
+  }
+  try {
+    return await res.json()
+  } catch {
+    throw new Error('The API returned an invalid response.')
+  }
 }
 
 export const api = {
