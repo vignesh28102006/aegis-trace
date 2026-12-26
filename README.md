@@ -1,10 +1,10 @@
-# AegisTrace: Cyber Intrusion & Forensic Correlation Platform
+![AegisTrace cover with a graph of correlated events.](.github/assets/project-cover.jpg)
 
-> Explainable intrusion detection, multi-source log forensics, and automated MITRE ATT&CK incident correlation.
+# AegisTrace
 
-AegisTrace ingests raw security logs (Linux `auth.log` / `secure`, Nginx/Apache web access logs, CSV, and JSON/NDJSON audit trails), identifies suspicious behavior with explainable detection heuristics, joins related events across disparate systems using **Union-Find**, and reconstructs the full multi-stage **attack sequence timeline**. Every finding links directly back to the raw log lines as forensic evidence.
+AegisTrace is a forensic workspace for turning scattered security alerts into a coherent incident timeline. It uses explainable detection rules and Union-Find correlation, and links findings back to raw log evidence.
 
----
+[Run locally](#running-locally) · [Architecture](#architecture) · [Engineering Library](https://github.com/vignesh28102006)
 
 ## Overview
 
